@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powertrain Lead: 2026–27 Solar Car | Riley Nguyen</title>
+<meta name="description" content="Riley Nguyen, mechanical engineering student at UT Austin. Battery, structures, thermal and mechanical design portfolio.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Riley Nguyen</a>
+  <nav class="nav">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/Riley_Nguyen_Resume.pdf">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <h1>Powertrain Lead: 2026–27 Solar Car</h1>
+    <p class="meta">Longhorn Racing Solar &middot; Lead Powertrain Engineer &middot; March 2026 – present</p>
+  </div>
+  <div class="hero-img"><img src="../assets/img/lhr-car.jpg" alt="Powertrain Lead: 2026–27 Solar Car"><p class="caption">Longhorn Racing Solar's car. The 2026–28 vehicle (High Noon) is in design now.</p></div>
+  <div class="glance"><div><span>Role</span><strong>Lead Powertrain Engineer</strong></div><div><span>Team</span><strong>10 engineers, 3 sub-teams</strong></div><div><span>Scope</span><strong>Battery, enclosures, thermals</strong></div><div><span>Stage</span><strong>PDR held Nov 2026</strong></div></div>
+  <div class="content">
+
+<h2>Overview</h2>
+<p>Longhorn Racing Solar designs and races a solar-powered car at the Formula Sun Grand Prix (FSGP). The powertrain team owns everything between the solar arrays and the motor: the high-voltage battery, its cooling, and the enclosures for the vehicle's electronics. As Powertrain Lead I set the architecture and design priorities and run design reviews across three sub-teams: <strong>battery</strong>, <strong>enclosures</strong> and <strong>thermals</strong>.</p>
+
+<h2>Problem</h2>
+<p>At FSGP 2026 the car completed 183 miles, but the season ended in a last-minute manufacturing push with little testing and weak validation, and knowledge didn't transfer well to new members. The previous liquid cooling loop was heavy, power-hungry and hard to assemble. It also turned out to be unnecessary: the coolant stayed at ambient temperature for the whole race.</p>
+
+<h2>Season goals</h2>
+<ul>
+  <li>200 miles of test driving before competition, which means manufacturing earlier</li>
+  <li>A real design process: simulations backed by hand calculations, internal and external design reviews, documentation</li>
+  <li>Reduce weight and space claim across the whole powertrain</li>
+</ul>
+
+<h2>My role</h2>
+<table>
+  <tr><th>Designed personally</th><th>Led (design by sub-teams within my architecture)</th></tr>
+  <tr><td>Powertrain architecture<br>Cell selection<br><a href="battery-pack.html">Battery case and cell segments</a><br><a href="dashboard.html">Dashboard enclosure</a></td>
+      <td>Thermals (cooling trade study, fan sizing, CFD)<br>Telemetry enclosures<br>Battery protection system (BPS) compartment<br>Bus bars</td></tr>
+</table>
+<p>I also built a technical onboarding curriculum for new recruits and secured up to $5K in sponsor discounts and donations for hardware.</p>
+
+<h2>Key decisions</h2>
+<h3>1. Consolidate the electrical architecture</h3>
+<p>The electrical team works on a 1-year design cycle and the mechanical team on a 2-year cycle, so the enclosures need to absorb electrical changes. I consolidated functions into fewer housings. For example, power distribution now lives inside the battery box, and lighting controls were merged into the top and bottom shells. That <strong>halved the number of separate enclosure projects</strong>, which cut system complexity and design time.</p>
+
+<h3>2. Move from liquid to forced-air battery cooling</h3>
+<p>The thermals team's load case showed the pack produces about <strong>26 W at a steady 20 A</strong> (Q = I²R, using worst-case cell resistance). With no cooling at all, that heat would only raise the cells about 11 K over a full 2.25 h discharge. A liquid loop has almost nothing to remove. Race rules also require the battery box to stay at negative pressure, so a fan is needed regardless. That made forced air the logical choice.</p>
+<div class="table-wrap"><table>
+  <tr><th>Option</th><th>Cooling (30%)</th><th>Mass (30%)</th><th>Power (20%)</th><th>Complexity (20%)</th><th>Score / 5</th></tr>
+  <tr><td>Passive (no fan)</td><td>1</td><td>5</td><td>5</td><td>5</td><td>3.80 &mdash; fails negative-pressure rule</td></tr>
+  <tr class="pick"><td>Forced air</td><td>2</td><td>4</td><td>3</td><td>4</td><td>3.20 &mdash; selected</td></tr>
+  <tr><td>Phase-change material + fan</td><td>3</td><td>2</td><td>3</td><td>2</td><td>2.50</td></tr>
+  <tr><td>Liquid + fan</td><td>5</td><td>1</td><td>1</td><td>1</td><td>2.20</td></tr>
+</table></div>
+<p class="caption">Weighted trade study from the thermals sub-team (scores 1–5, 5 = best).</p>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/airpath.jpg" target="_blank" rel="noopener"><img src="../assets/img/airpath.jpg" alt="Forced-air path: air enters the bottom of the battery box, flows up past the cells, and a fan pulls it out through ducting to the rear exhaust." loading="lazy"></a><figcaption>Forced-air path: air enters the bottom of the battery box, flows up past the cells, and a fan pulls it out through ducting to the rear exhaust.</figcaption></figure></div>
+
+<h2>Timeline</h2>
+<table>
+  <tr><td>Late August</td><td>Architecture defined, design starts</td></tr>
+  <tr><td>Early November</td><td>Powertrain Preliminary Design Review (PDR)</td></tr>
+  <tr><td>Early December</td><td>Critical design freeze, internal CDR, battery manufacturing begins</td></tr>
+  <tr><td>Mid-January</td><td>Non-critical design freeze, all manufacturing begins</td></tr>
+  <tr><td>Late March</td><td>Manufacturing complete, electrical integration</td></tr>
+</table>
+
+<h2>Results so far</h2>
+<div class="results"><div class="result"><div class="num">&minus;15%</div><div class="lbl">battery mass, 35.2 &rarr; 30 kg</div></div><div class="result"><div class="num">&frac12;</div><div class="lbl">as many enclosure projects</div></div><div class="result"><div class="num">6.3 &rarr; 1.0 kg</div><div class="lbl">projected cooling system mass</div></div></div>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/lhr-team-fsgp.jpg" target="_blank" rel="noopener"><img src="../assets/img/lhr-team-fsgp.jpg" alt="The team at FSGP 2026, where the car completed 183 miles." loading="lazy"></a><figcaption>The team at FSGP 2026, where the car completed 183 miles.</figcaption></figure></div>
+
+  </div>
+  <div class="next-prev"><span></span><a href="battery-pack.html">Battery Pack: Case, Segments & Cell Selection &rarr;</a></div>
+</div>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap">
+  <span>Riley Nguyen &middot; Mechanical Engineering, The University of Texas at Austin</span>
+  <span><a href="mailto:riley.nguyen07@gmail.com">riley.nguyen07@gmail.com</a> &middot; <a href="https://linkedin.com/in/rileynguyen07">LinkedIn</a> &middot; <a href="../assets/Riley_Nguyen_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>

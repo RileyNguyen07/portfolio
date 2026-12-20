@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Epoxy–Acrylate Resins for Dual-Wavelength 3D Printing | Riley Nguyen</title>
+<meta name="description" content="Riley Nguyen, mechanical engineering student at UT Austin. Battery, structures, thermal and mechanical design portfolio.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Riley Nguyen</a>
+  <nav class="nav">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/Riley_Nguyen_Resume.pdf">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <h1>Hybrid Epoxy–Acrylate Resins for Dual-Wavelength 3D Printing</h1>
+    <p class="meta">Page Lab, NSF CDCM MRSEC &middot; Research Intern &middot; November 2025 – present &middot; with V. Koritala, J. Nymick, Dr. Z. Page</p>
+  </div>
+  <div class="hero-img"><img src="../assets/img/resin-lowdose-print.jpg" alt="Hybrid Epoxy–Acrylate Resins for Dual-Wavelength 3D Printing"><p class="caption">Grayscale cure-depth test print.</p></div>
+  <div class="glance"><div><span>Role</span><strong>Research Intern</strong></div><div><span>Methods</span><strong>ASTM D638 Type IV, cure depth</strong></div><div><span>Equipment</span><strong>DLP printer, Shimadzu tester</strong></div><div><span>Result</span><strong>50% lower light dose</strong></div></div>
+  <div class="content">
+
+<h2>Background</h2>
+<p>Digital Light Processing (DLP) 3D printing cures liquid resin layer by layer with projected light. A hybrid epoxy–acrylate resin can make two materials from one vat: <strong>365 nm UV light cures it hard</strong> and <strong>405 nm violet light cures it soft</strong>. That's useful for soft robotics, prosthetics and bioelectronics.</p>
+
+<h2>Problem</h2>
+<p>The starting resin was brittle in its hard regions and lacked toughness in its soft regions. It also needed a high light dose to cure, which makes the process harder to scale up.</p>
+
+<h2>Objectives</h2>
+<ol>
+  <li>Reach intermediate mechanical properties by changing the resin formulation</li>
+  <li>Match the curing speed of the epoxide and acrylate reactions through printing conditions</li>
+</ol>
+
+<h2>Tuning the formulation</h2>
+<div class="figs c1"><figure class=""><a href="../assets/img/resin-tensile-setup.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-tensile-setup.jpg" alt="ASTM Type IV dog bone in the Shimadzu tensile tester" loading="lazy"></a><figcaption>ASTM Type IV dog bone in the Shimadzu tensile tester</figcaption></figure></div>
+<p>We printed ASTM D638 Type IV dog-bone specimens at both wavelengths and ran tensile tests, varying the monomer ratio (ECA:HEA) and the crosslinker content (BOMAR BR-5541M).</p>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/resin-fig5.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-fig5.jpg" alt="Varying the ECA:HEA monomer ratio at 30 wt% crosslinker. Left: 365 nm (hard). Right: 405 nm (soft)." loading="lazy"></a><figcaption>Varying the ECA:HEA monomer ratio at 30 wt% crosslinker. Left: 365 nm (hard). Right: 405 nm (soft).</figcaption></figure><figure class="wide"><a href="../assets/img/resin-fig6.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-fig6.jpg" alt="Varying crosslinker content at 2:1 ECA:HEA. Left: 365 nm. Right: 405 nm." loading="lazy"></a><figcaption>Varying crosslinker content at 2:1 ECA:HEA. Left: 365 nm. Right: 405 nm.</figcaption></figure></div>
+<ul>
+  <li><strong>2:1 ECA:HEA</strong> gave enough elasticity without giving up stiffness</li>
+  <li><strong>20 wt% crosslinker</strong> gave the highest toughness at 405 nm, so we chose it as the best overall formulation</li>
+</ul>
+
+<h2>Halving the light dose</h2>
+<p>Light dose (mJ/cm²) is light intensity multiplied by exposure time. The minimum dose needed to start curing is the <em>critical exposure</em>. To find it, we projected grayscale patterns that vary intensity pixel by pixel and measured how deep each region cured.</p>
+<div class="figs c2"><figure class=""><a href="../assets/img/resin-grayscale.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-grayscale.jpg" alt="Grayscale test pattern: each square receives a different light dose" loading="lazy"></a><figcaption>Grayscale test pattern: each square receives a different light dose</figcaption></figure><figure class=""><a href="../assets/img/resin-curedepth.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-curedepth.jpg" alt="Cure depth vs. light dose for high and low BAPO/TEMPO. Steeper slope = deeper cure per unit of light." loading="lazy"></a><figcaption>Cure depth vs. light dose for high and low BAPO/TEMPO. Steeper slope = deeper cure per unit of light.</figcaption></figure></div>
+<p>Two ingredients were holding the dose up:</p>
+<ul>
+  <li><strong>BAPO (the photoinitiator)</strong> absorbs the curing light. Too much of it soaks up light near the surface, so less light reaches deeper into the layer to drive polymerization.</li>
+  <li><strong>TEMPO (the radical scavenger)</strong> deliberately mops up the reactive radicals that start polymerization, which keeps curing from spreading where it shouldn't. More TEMPO means more light is needed before curing can begin.</li>
+</ul>
+<div class="figs c1"><figure class=""><a href="../assets/img/resin-absorbance.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-absorbance.jpg" alt="UV absorbance for low and high BAPO: lower BAPO absorbs less of the curing light." loading="lazy"></a><figcaption>UV absorbance for low and high BAPO: lower BAPO absorbs less of the curing light.</figcaption></figure></div>
+<div class="callout"><p>Lowering the BAPO and TEMPO concentrations let us cure at <strong>half the light intensity, and half the dose</strong>, while matching the original resin's <strong>stiffness, strength and elastic recovery</strong>. It still gives access to intermediate properties between the hard and soft materials. Lower light requirements are a step toward making this printing process scalable.</p></div>
+
+<h2>Next steps</h2>
+<ul>
+  <li>Controllable mechanical gradients within a single print using grayscale</li>
+  <li>Soft-robotic actuators made from the optimized resin</li>
+  <li>Measuring post-print cure kinetics with photoacid generators</li>
+</ul>
+
+  </div>
+  <div class="next-prev"><a href="sidi-robot.html">&larr; Robot for Autonomous Hybrid Manufacturing</a><a href="humidity-box.html">Humidity Control Box &rarr;</a></div>
+</div>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap">
+  <span>Riley Nguyen &middot; Mechanical Engineering, The University of Texas at Austin</span>
+  <span><a href="mailto:riley.nguyen07@gmail.com">riley.nguyen07@gmail.com</a> &middot; <a href="https://linkedin.com/in/rileynguyen07">LinkedIn</a> &middot; <a href="../assets/Riley_Nguyen_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>

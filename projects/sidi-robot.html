@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot for Autonomous Hybrid Manufacturing | Riley Nguyen</title>
+<meta name="description" content="Riley Nguyen, mechanical engineering student at UT Austin. Battery, structures, thermal and mechanical design portfolio.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Riley Nguyen</a>
+  <nav class="nav">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/Riley_Nguyen_Resume.pdf">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <h1>Robot for Autonomous Hybrid Manufacturing</h1>
+    <p class="meta">SiDi Lab, UT Austin &middot; Undergraduate Researcher &middot; December 2025 – May 2026 &middot; with K. Das and E. Lopez</p>
+  </div>
+  <div class="hero-img"><img src="../assets/img/sidi-assembly-cad.jpg" alt="Robot for Autonomous Hybrid Manufacturing"><p class="caption">Final design: battery base, servo box and truss arm.</p></div>
+  <div class="glance"><div><span>Role</span><strong>Undergraduate Researcher</strong></div><div><span>Team</span><strong>3 students</strong></div><div><span>Tools</span><strong>SolidWorks, Ultimaker, UR3e</strong></div><div><span>Output</span><strong>Proposal presented to 30+</strong></div></div>
+  <div class="content">
+
+<h2>Problem</h2>
+<p>Today, manufacturing and assembly still need people on the floor. For space exploration the goal is for robots to make and assemble parts entirely on their own. The lab's hybrid manufacturing cell has two robot arms: a UR5e that 3D prints, and a UR3e with a Robotiq Hand-E gripper that assembles. Our team designed a robot built specifically for that cell.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li>Performs a task related to autonomous assembly or exploration</li>
+  <li>Can be handled by the UR3e gripper: grip handles, simple assembly motions, exposed electrical contacts</li>
+  <li>Printable by the UR5e with no support material</li>
+  <li>Modular, replaceable battery to minimize autonomous maintenance</li>
+</ul>
+
+<h2>Concept selection</h2>
+<div class="figs c3"><figure class=""><a href="../assets/img/sidi-concept-1.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-concept-1.jpg" alt="Vertical 1-DOF" loading="lazy"></a><figcaption>Vertical 1-DOF</figcaption></figure><figure class=""><a href="../assets/img/sidi-concept-2.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-concept-2.jpg" alt="Rotational 1-DOF (selected)" loading="lazy"></a><figcaption>Rotational 1-DOF (selected)</figcaption></figure><figure class=""><a href="../assets/img/sidi-concept-3.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-concept-3.jpg" alt="Vertical 1-DOF, alternate" loading="lazy"></a><figcaption>Vertical 1-DOF, alternate</figcaption></figure></div>
+<p>We modeled three 1-DOF concepts in SolidWorks and chose the rotational arm for manufacturability, assembly simplicity and function.</p>
+
+<h2>Design</h2>
+<div class="figs c3"><figure class=""><a href="../assets/img/sidi-base.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-base.jpg" alt="Base with battery slot and copper contacts" loading="lazy"></a><figcaption>Base with battery slot and copper contacts</figcaption></figure><figure class=""><a href="../assets/img/sidi-servobox.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-servobox.jpg" alt="Servo box with ESP32" loading="lazy"></a><figcaption>Servo box with ESP32</figcaption></figure><figure class=""><a href="../assets/img/sidi-arm-cad.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-arm-cad.jpg" alt="Lightened truss arm" loading="lazy"></a><figcaption>Lightened truss arm</figcaption></figure></div>
+<ul>
+  <li><strong>Base:</strong> slot for a replaceable battery module with copper contact pads; pins and slots locate the other parts; a wide footprint for print-bed adhesion and stability under load</li>
+  <li><strong>Servo box:</strong> 40 kg servo driven by an ESP32, with a buck converter stepping battery voltage down for the microcontroller</li>
+  <li><strong>Arm:</strong> lightened truss arm on a servo adapter, held by a bracket</li>
+</ul>
+
+<h2>Fabrication and assembly</h2>
+<div class="figs c3"><figure class=""><a href="../assets/img/sidi-servo-wired.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-servo-wired.jpg" alt="Wired servo box" loading="lazy"></a><figcaption>Wired servo box</figcaption></figure><figure class=""><a href="../assets/img/sidi-battery.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-battery.jpg" alt="Battery module with copper contacts" loading="lazy"></a><figcaption>Battery module with copper contacts</figcaption></figure><figure class=""><a href="../assets/img/sidi-arm-printed.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-arm-printed.jpg" alt="Printed arm" loading="lazy"></a><figcaption>Printed arm</figcaption></figure></div>
+<p>Parts were printed in black ABS on an Ultimaker. Sub-assemblies that the robot couldn't make yet (soldered connections, heat-set inserts) were prepared ahead of time, and then the UR3e assembled the robot on the lab's fixture plate.</p>
+<div class="figs c3"><figure class=""><a href="../assets/img/sidi-step1.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-step1.jpg" alt="Step 1: base and battery" loading="lazy"></a><figcaption>Step 1: base and battery</figcaption></figure><figure class=""><a href="../assets/img/sidi-step2.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-step2.jpg" alt="Step 2: servo box" loading="lazy"></a><figcaption>Step 2: servo box</figcaption></figure><figure class=""><a href="../assets/img/sidi-auto.jpg" target="_blank" rel="noopener"><img src="../assets/img/sidi-auto.jpg" alt="Automated assembly by the UR3e" loading="lazy"></a><figcaption>Automated assembly by the UR3e</figcaption></figure></div>
+
+<h2>Outcomes</h2>
+<ul>
+  <li>Developed a framework for 3D-printed, self-replicating robotic manufacturing as a proof of concept for deep-space applications</li>
+  <li>Studied manufacturing techniques and fasteners suited to robot grippers and modular 3D printers</li>
+  <li>Co-authored and presented a peer-reviewed research proposal to 30+ university researchers and faculty</li>
+</ul>
+<p><strong>Future work:</strong> a fully autonomous manufacture-and-assembly run, and more useful machines such as material-retrieval robots and higher-DOF arms.</p>
+
+  </div>
+  <div class="next-prev"><a href="enclosures-2025.html">&larr; Electronics Enclosures: MPPT, Motor Controller & Lighting</a><a href="resin-research.html">Hybrid Epoxy–Acrylate Resins for Dual-Wavelength 3D Printing &rarr;</a></div>
+</div>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap">
+  <span>Riley Nguyen &middot; Mechanical Engineering, The University of Texas at Austin</span>
+  <span><a href="mailto:riley.nguyen07@gmail.com">riley.nguyen07@gmail.com</a> &middot; <a href="https://linkedin.com/in/rileynguyen07">LinkedIn</a> &middot; <a href="../assets/Riley_Nguyen_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Pack: Case, Segments &amp; Cell Selection | Riley Nguyen</title>
+<meta name="description" content="Riley Nguyen, mechanical engineering student at UT Austin. Battery, structures, thermal and mechanical design portfolio.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Riley Nguyen</a>
+  <nav class="nav">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/Riley_Nguyen_Resume.pdf">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <h1>Battery Pack: Case, Segments & Cell Selection</h1>
+    <p class="meta">Longhorn Racing Solar &middot; Designer (battery case, cell segments, cell selection) &middot; 2026–27</p>
+  </div>
+  <div class="hero-img"><img src="../assets/img/battery-case.jpg" alt="Battery Pack: Case, Segments &amp; Cell Selection"><p class="caption">Battery case with cell segments (left compartment, four 8S9P segments) and BPS compartment (right).</p></div>
+  <div class="glance"><div><span>Role</span><strong>Designer</strong></div><div><span>Pack</span><strong>32S9P, 5.18 kWh, 115.2 V</strong></div><div><span>Tools</span><strong>SolidWorks, ANSYS, Voltt</strong></div><div><span>Result</span><strong>35.2 &rarr; 30 kg</strong></div></div>
+  <div class="content">
+
+<h2>Problem</h2>
+<p>Last season's battery had three main problems. The flat cell layout made the pack wide. The water-cooling cold plate was heavy and bowed during CNC machining, which threw off downstream alignment. Internal wiring was an afterthought and ended up as a tangled web. The new pack had to be lighter, simpler to manufacture and easier to service, while still fitting the old mounting locations.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li>Capacity at or under the 5.25 kWh regulation cap</li>
+  <li>Voltage compatible with the WaveSculptor 22 motor controller (165 V max continuous) without large MPPT boosting losses</li>
+  <li>Fit the previous year's bounding box and mounting points</li>
+  <li>Survive 5G bump, braking and lateral loads; IP64 sealing; electrical isolation</li>
+</ul>
+
+<h2>Cell selection</h2>
+<p>I compared five 21700 cells using Voltt, which runs simulations on About:Energy's empirically tested cell models. Each was simulated at 25 A continuous discharge, starting at 30 °C, with natural convection. Lower DC internal resistance (DCIR) means less heat and less wasted energy.</p>
+<div class="table-wrap"><table>
+  <tr><th>Cell</th><th>Config</th><th>Cost ($)</th><th>DCIR (m&Omega;)</th><th>Temp rise (°C)</th><th>Tested capacity (kWh)</th></tr>
+  <tr class="pick"><td>EVE 50PL (selected)</td><td>32S9P</td><td>1,912.50</td><td>23.6</td><td>16.4</td><td>5.158</td></tr>
+  <tr><td>Reliance RS50</td><td>32S9P</td><td>2,326.50</td><td>23.3</td><td>16.6</td><td>5.345</td></tr>
+  <tr><td>Samsung 50S (last season)</td><td>32S9P</td><td>1,912.50</td><td>57.9</td><td>18.8</td><td>5.291</td></tr>
+  <tr><td>Molicel M65A</td><td>32S7P</td><td>2,432.64</td><td>121</td><td>29.8</td><td>5.176</td></tr>
+  <tr><td>Molicel P50B</td><td>32S9P</td><td>3,559.50</td><td>29</td><td>15.8</td><td>5.066</td></tr>
+</table></div>
+<div class="callout"><p>The EVE 50PL has <strong>59% lower internal resistance than last season's Samsung 50S at the same cost</strong>. I chose 32S9P over 36S8P because of uncertainty about the motor controller and the extra MPPT boosting losses at higher voltage.</p></div>
+
+<h2>Cell segment design</h2>
+<div class="figs c1"><figure class=""><a href="../assets/img/battery-segment.jpg" target="_blank" rel="noopener"><img src="../assets/img/battery-segment.jpg" alt="One 8S9P segment: polycarbonate panels, aluminum U-brackets and standoffs, Sigmaclad bus bars." loading="lazy"></a><figcaption>One 8S9P segment: polycarbonate panels, aluminum U-brackets and standoffs, Sigmaclad bus bars.</figcaption></figure></div>
+<ul>
+  <li><strong>Panels:</strong> CNC-machined &frac14;" polycarbonate with counterbores that hold the cells. It has relatively high stiffness for a machinable plastic.</li>
+  <li><strong>Structure:</strong> machined 6061 aluminum U-brackets at each end, plus six M4 aluminum standoffs between the panels so both panels deflect equally.</li>
+  <li><strong>Electrical:</strong> 0.3 mm Sigmaclad 60 composite bus bars with four spot welds per pad and slotted pads for better weldability. Bus bar geometry balances current draw across the cells.</li>
+  <li><strong>Terminals:</strong> Sigmaclad sandwiched between aluminum plates for even compression and lower contact resistance. Self-aligning press-fit pin-and-socket connectors make segments quick to disconnect.</li>
+  <li><strong>Sensing:</strong> one thermistor bonded to each module, plus voltage taps routed to the segment monitoring board.</li>
+</ul>
+
+<h2>Case and mounting</h2>
+<div class="figs c2"><figure class=""><a href="../assets/img/battery-internals.jpg" target="_blank" rel="noopener"><img src="../assets/img/battery-internals.jpg" alt="Case panels hidden: four segments, BPS components and adjustable frame mounts." loading="lazy"></a><figcaption>Case panels hidden: four segments, BPS components and adjustable frame mounts.</figcaption></figure><figure class=""><a href="../assets/img/battery-mount.jpg" target="_blank" rel="noopener"><img src="../assets/img/battery-mount.jpg" alt="Adjustable mount: welded 4130 reinforcement and frame bracket." loading="lazy"></a><figcaption>Adjustable mount: welded 4130 reinforcement and frame bracket.</figcaption></figure></div>
+<ul>
+  <li><strong>Panels:</strong> &frac14;" aluminum honeycomb core with four-ply carbon fiber face sheets. One fiberglass ply on the inside faces provides electrical isolation.</li>
+  <li><strong>Reinforcement:</strong> welded &frac18;" 4130 steel plates at the mounts carry load into the side panels. L-brackets stiffen the corner joints against racking.</li>
+  <li><strong>Adjustable mounting:</strong> a slot in the reinforcement allows x-direction adjustment and slotted tabs allow y-direction adjustment, so the case is aligned once after manufacturing. Mounts use Hi-Lok pin bolts with flex-loc nuts, which meets the critical-fastener rules.</li>
+  <li><strong>Sealing (IP64):</strong> a silicone foam lid seal compressed by multiple latches, hydrophobic foam filters on the vents, drip holes for condensation, and water-resistant panel-mount connectors.</li>
+  <li><strong>Serviceability:</strong> separate cell and BPS compartments.</li>
+</ul>
+
+<h2>Validation</h2>
+<p>I ran the structural simulations and hand calculations below in ANSYS Static Structural. The two polycarbonate panels hold opposite ends of each cell, and the cells are spot-welded to bus bars on the outer faces. If the panels move relative to each other, the welds get strained. So the deflection limit is on <strong>relative deflection between the two panels (2 mm)</strong>, not on how far the carriage moves overall. Lateral loads were run toward both the left and right sides.</p>
+<div class="table-wrap"><table>
+  <tr><th>Load case (carriage)</th><th>Target</th><th>Max total deformation</th></tr>
+  <tr><td>5G vertical bump</td><td>Battery still operable</td><td>0.18 mm</td></tr>
+  <tr><td>5G forwards/backwards (braking)</td><td>Battery still operable</td><td>0.15 mm</td></tr>
+  <tr><td>3G lateral (left / right)</td><td>Battery still operable</td><td>1.96 / 1.99 mm</td></tr>
+  <tr><td>5G lateral (left / right)</td><td>Safe state, non-operable</td><td>3.22 / 3.29 mm</td></tr>
+</table></div>
+<p class="caption">Total deformation is the overall displacement of the carriage. The operability check uses the relative deflection between the two panels.</p>
+<div class="figs c2"><figure class=""><a href="../assets/img/fea-carriage-bump.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-bump.jpg" alt="5G vertical bump: max 0.18 mm" loading="lazy"></a><figcaption>5G vertical bump: max 0.18 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-carriage-braking.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-braking.jpg" alt="5G forwards/backwards: max 0.15 mm" loading="lazy"></a><figcaption>5G forwards/backwards: max 0.15 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-carriage-lateral.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-lateral.jpg" alt="3G lateral: max 1.99 mm" loading="lazy"></a><figcaption>3G lateral: max 1.99 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-carriage-lateral5g.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-lateral5g.jpg" alt="5G lateral: max 3.29 mm" loading="lazy"></a><figcaption>5G lateral: max 3.29 mm</figcaption></figure></div>
+<p><strong>Hand calculations:</strong> standoff bending, panel bearing, fastener engagement length, thread shear (bolt pull-out), bolt preload and bolt shear, plus adhesive shear and tension for the bonded case inserts.</p>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/fea-case-bump.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-case-bump.jpg" alt="Battery case, 5G vertical bump: max total deformation 0.41 mm." loading="lazy"></a><figcaption>Battery case, 5G vertical bump: max total deformation 0.41 mm.</figcaption></figure></div>
+
+<h2>Manufacturing plan</h2>
+<ul>
+  <li>Build a test segment first to check critical tolerances, machining warpage and Sigmaclad alignment, and to tune the spot welder</li>
+  <li>Custom spring-loaded spot-welding jig that keeps probe spacing and pressure consistent</li>
+  <li>Bolted epoxy jig with mold-released L-brackets to hold the case square while the panels cure</li>
+</ul>
+
+<h2>Results</h2>
+<div class="results"><div class="result"><div class="num">&minus;15%</div><div class="lbl">pack mass, 35.2 &rarr; 30 kg</div></div><div class="result"><div class="num">&minus;59%</div><div class="lbl">cell internal resistance vs. last season</div></div><div class="result"><div class="num">&lt; 0.2 mm</div><div class="lbl">max carriage deformation, 5G bump and braking</div></div></div>
+
+  </div>
+  <div class="next-prev"><a href="powertrain-lead.html">&larr; Powertrain Lead: 2026–27 Solar Car</a><a href="dashboard.html">Dashboard Enclosure &rarr;</a></div>
+</div>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap">
+  <span>Riley Nguyen &middot; Mechanical Engineering, The University of Texas at Austin</span>
+  <span><a href="mailto:riley.nguyen07@gmail.com">riley.nguyen07@gmail.com</a> &middot; <a href="https://linkedin.com/in/rileynguyen07">LinkedIn</a> &middot; <a href="../assets/Riley_Nguyen_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>

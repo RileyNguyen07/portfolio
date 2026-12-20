@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics Enclosures: MPPT, Motor Controller &amp; Lighting | Riley Nguyen</title>
+<meta name="description" content="Riley Nguyen, mechanical engineering student at UT Austin. Battery, structures, thermal and mechanical design portfolio.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Riley Nguyen</a>
+  <nav class="nav">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/Riley_Nguyen_Resume.pdf">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="../index.html#projects">&larr; All projects</a>
+    <h1>Electronics Enclosures: MPPT, Motor Controller & Lighting</h1>
+    <p class="meta">Longhorn Racing Solar &middot; Enclosures Engineer &middot; September 2025 – March 2026</p>
+  </div>
+  <div class="hero-img"><img src="../assets/img/mppt-r3-render.jpg" alt="Electronics Enclosures: MPPT, Motor Controller &amp; Lighting"><p class="caption">Final MPPT enclosure (R3): three MPPTs, interface PCB, fans and IP64 ventilation in a carbon fiber/Rohacell sandwich-panel box.</p></div>
+  <div class="glance"><div><span>Role</span><strong>Enclosures Engineer</strong></div><div><span>Tools</span><strong>SolidWorks, ANSYS</strong></div><div><span>Enclosures</span><strong>MPPT, motor controller, lighting</strong></div><div><span>Rating</span><strong>IP64</strong></div></div>
+  <div class="content">
+
+<h2>Overview</h2>
+<p>As Enclosures Engineer I designed housings that protect the car's electronics from water, dust and vibration while keeping them cool and easy to service. I worked closely with the electrical team so each enclosure could adapt as the electrical architecture changed.</p>
+
+<h2>MPPT enclosure: three revisions</h2>
+<p>The MPPTs (maximum power point trackers) get the most power out of the three solar arrays on the car's top shell. The design went through three revisions as the shell and frame changed.</p>
+<h3>R1: one printed enclosure per array</h3>
+<div class="figs c2"><figure class=""><a href="../assets/img/mppt-r1-assembled.jpg" target="_blank" rel="noopener"><img src="../assets/img/mppt-r1-assembled.jpg" alt="R1 assembled" loading="lazy"></a><figcaption>R1 assembled</figcaption></figure><figure class=""><a href="../assets/img/mppt-r1-exploded.jpg" target="_blank" rel="noopener"><img src="../assets/img/mppt-r1-exploded.jpg" alt="R1 exploded view" loading="lazy"></a><figcaption>R1 exploded view</figcaption></figure></div>
+<ul>
+  <li>One MPPT board per enclosure, cooled by a fan on the bottom</li>
+  <li>Hirose connectors to the power distribution system and solar array, a Molex MX150 connector for power, and USB-C for debugging</li>
+  <li>Sealed against water splashes and dust</li>
+</ul>
+<h3>R2: consolidated</h3>
+<div class="figs c2"><figure class=""><a href="../assets/img/mppt-r2-interior.jpg" target="_blank" rel="noopener"><img src="../assets/img/mppt-r2-interior.jpg" alt="R2 interior with three MPPT boards" loading="lazy"></a><figcaption>R2 interior with three MPPT boards</figcaption></figure><figure class=""><a href="../assets/img/mppt-r2-exterior.jpg" target="_blank" rel="noopener"><img src="../assets/img/mppt-r2-exterior.jpg" alt="R2 exterior" loading="lazy"></a><figcaption>R2 exterior</figcaption></figure></div>
+<p>Shell changes freed up space, so I combined all three MPPTs into one enclosure behind the battery. Two separate lids gave access to the inside while the enclosure stayed mounted in the car. R2 wasn't finalized because further packaging changes opened room for a simpler design.</p>
+<h3>R3: composite sandwich-panel enclosure</h3>
+<div class="figs c2"><figure class=""><a href="../assets/img/mppt-r3-frame.jpg" target="_blank" rel="noopener"><img src="../assets/img/mppt-r3-frame.jpg" alt="R3 on waterjet-cut frame tabs" loading="lazy"></a><figcaption>R3 on waterjet-cut frame tabs</figcaption></figure><figure class=""><a href="../assets/img/mppt-r3-tabs.jpg" target="_blank" rel="noopener"><img src="../assets/img/mppt-r3-tabs.jpg" alt="R3 panel and PCB layout" loading="lazy"></a><figcaption>R3 panel and PCB layout</figcaption></figure></div>
+<ul>
+  <li>At this size, printed walls weren't practical, so the walls are carbon fiber skins over a Rohacell foam core</li>
+  <li>3D-printed corner brackets with captive square nuts join the panels; the panels also carry the PCBs, frame tabs and USB debugging hub</li>
+  <li>Mounted to waterjet-cut frame tabs welded to the rear frame</li>
+  <li>Reuses the fans, vents and vent panels proven in R1; IP64 ventilation</li>
+  <li>Structural integrity checked with ANSYS Static Structural FEA and hand calculations</li>
+</ul>
+
+<h2>Motor controller enclosure</h2>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/mc-exploded.jpg" target="_blank" rel="noopener"><img src="../assets/img/mc-exploded.jpg" alt="Motor controller enclosure, exploded: inverter, integrated heat sink, sealed high-voltage connectors." loading="lazy"></a><figcaption>Motor controller enclosure, exploded: inverter, integrated heat sink, sealed high-voltage connectors.</figcaption></figure></div>
+<p>This enclosure houses the inverter that takes power from the power distribution enclosure to the motor. The heat sink is built into the enclosure, and sealed panel-mount connectors keep it IP-rated. I validated the structure with <strong>ANSYS Static Structural FEA and hand calculations</strong>.</p>
+
+<h2>Lighting enclosure</h2>
+<div class="figs c2"><figure class=""><a href="../assets/img/lighting-assembled.jpg" target="_blank" rel="noopener"><img src="../assets/img/lighting-assembled.jpg" alt="Assembled, with clear lid" loading="lazy"></a><figcaption>Assembled, with clear lid</figcaption></figure><figure class=""><a href="../assets/img/lighting-exploded.jpg" target="_blank" rel="noopener"><img src="../assets/img/lighting-exploded.jpg" alt="Exploded: lid, PCB, housing, connector" loading="lazy"></a><figcaption>Exploded: lid, PCB, housing, connector</figcaption></figure></div>
+<p>Houses the PCB that drives the car's exterior LED strip (headlights, turn signals and brake lights). Features:</p>
+<ul>
+  <li>M3 holes sized for heat-set inserts, so the threads survive repeated lid removal</li>
+  <li>Integrated tabs for mounting inside the vehicle shell</li>
+  <li>Custom cutout for a Molex MX150 connector</li>
+  <li>Internal bosses that locate and support the PCB</li>
+</ul>
+
+<h2>What I learned</h2>
+<p>Heat-set inserts failed from over-torquing and tear-out on the heavier enclosures, and RTV silicone didn't hold up to repeated opening. That's why this season uses welded frame tabs for heavy enclosures and silicone foam gaskets for lids.</p>
+
+  </div>
+  <div class="next-prev"><a href="dashboard.html">&larr; Dashboard Enclosure</a><a href="sidi-robot.html">Robot for Autonomous Hybrid Manufacturing &rarr;</a></div>
+</div>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap">
+  <span>Riley Nguyen &middot; Mechanical Engineering, The University of Texas at Austin</span>
+  <span><a href="mailto:riley.nguyen07@gmail.com">riley.nguyen07@gmail.com</a> &middot; <a href="https://linkedin.com/in/rileynguyen07">LinkedIn</a> &middot; <a href="../assets/Riley_Nguyen_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>
