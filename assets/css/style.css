@@ -131,7 +131,7 @@ th { font-weight: 600; background: var(--panel); }
 tr.pick td { background: #eef6ee; font-weight: 500; }
 .table-wrap { overflow-x: auto; }
 
-.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
 .result { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .result .num { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); }
 .result .lbl { font-size: 14px; color: var(--muted); }

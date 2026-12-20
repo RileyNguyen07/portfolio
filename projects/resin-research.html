@@ -61,10 +61,21 @@
 <div class="figs c1"><figure class=""><a href="../assets/img/resin-absorbance.jpg" target="_blank" rel="noopener"><img src="../assets/img/resin-absorbance.jpg" alt="UV absorbance for low and high BAPO: lower BAPO absorbs less of the curing light." loading="lazy"></a><figcaption>UV absorbance for low and high BAPO: lower BAPO absorbs less of the curing light.</figcaption></figure></div>
 <div class="callout"><p>Lowering the BAPO and TEMPO concentrations let us cure at <strong>half the light intensity, and half the dose</strong>, while matching the original resin's <strong>stiffness, strength and elastic recovery</strong>. It still gives access to intermediate properties between the hard and soft materials. Lower light requirements are a step toward making this printing process scalable.</p></div>
 
+<h2>How humidity changes the resin</h2>
+<p>Pairing the BOMAR crosslinker with the HEA monomer creates a lot of hydrogen bonding between polymer chains. Those bonds act as extra physical crosslinks, which lets prints stretch further. Water molecules compete with the polymer chains for the same hydrogen-bonding sites, so a print's stiffness changes with the humidity of the room. To measure this, I built a <a href="humidity-box.html">humidity control box</a>, and we tested prints conditioned at 30, 50, 70 and 95% relative humidity (RH).</p>
+<div class="figs c2"><figure class=""><a href="../assets/img/humidity-tensile.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-tensile.jpg" alt="Tensile tests: higher RH lowers stiffness and strength." loading="lazy"></a><figcaption>Tensile tests: higher RH lowers stiffness and strength.</figcaption></figure><figure class=""><a href="../assets/img/humidity-hysteresis.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-hysteresis.jpg" alt="Hysteresis (Strobl) tests: higher RH gives smaller loops." loading="lazy"></a><figcaption>Hysteresis (Strobl) tests: higher RH gives smaller loops.</figcaption></figure></div>
+<ul>
+  <li><strong>Tensile tests:</strong> higher humidity generally reduced stiffness and strength. Water acts as a <em>plasticizer</em>: it weakens the hydrogen bonds between chains, so they slide past each other more easily.</li>
+  <li><strong>Hysteresis tests:</strong> repeated stretching and unloading at a constant strain rate. Higher humidity produced smaller hysteresis loops, meaning less energy is lost in each load cycle.</li>
+  <li><strong>Elastic recovery</strong> (the percentage of deformation recovered after unloading): humidity improved recovery most at low strain. At higher strains, recovery approached 100% at every humidity level.</li>
+</ul>
+<div class="figs c1"><figure class=""><a href="../assets/img/humidity-recovery.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-recovery.jpg" alt="Elastic recovery vs. total strain at 30–95% RH." loading="lazy"></a><figcaption>Elastic recovery vs. total strain at 30–95% RH.</figcaption></figure></div>
+
 <h2>Next steps</h2>
 <ul>
+  <li>Use the humidity findings to guide resin formulation and material design</li>
   <li>Controllable mechanical gradients within a single print using grayscale</li>
-  <li>Soft-robotic actuators made from the optimized resin</li>
+  <li>Demonstrate the optimized resin in soft-robotic actuators</li>
   <li>Measuring post-print cure kinetics with photoacid generators</li>
 </ul>
 

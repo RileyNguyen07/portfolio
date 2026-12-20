@@ -30,16 +30,15 @@
   <div class="content">
 
 <h2>Overview</h2>
-<p>Longhorn Racing Solar designs and races a solar-powered car at the Formula Sun Grand Prix (FSGP). The powertrain team owns everything between the solar arrays and the motor: the high-voltage battery, its cooling, and the enclosures for the vehicle's electronics. As Powertrain Lead I set the architecture and design priorities and run design reviews across three sub-teams: <strong>battery</strong>, <strong>enclosures</strong> and <strong>thermals</strong>.</p>
-
-<h2>Problem</h2>
-<p>At FSGP 2026 the car completed 183 miles, but the season ended in a last-minute manufacturing push with little testing and weak validation, and knowledge didn't transfer well to new members. The previous liquid cooling loop was heavy, power-hungry and hard to assemble. It also turned out to be unnecessary: the coolant stayed at ambient temperature for the whole race.</p>
+<p>Longhorn Racing Solar designs and races a solar-powered car at the Formula Sun Grand Prix (FSGP). The powertrain team owns everything from the battery pack to electrical integration: the high-voltage battery, its cooling, the enclosures for the vehicle's electronics, and how all of it fits into the car. As Powertrain Lead I set the architecture and design priorities and run design reviews across three sub-teams: <strong>battery</strong>, <strong>enclosures</strong> and <strong>thermals</strong>.</p>
 
 <h2>Season goals</h2>
 <ul>
   <li>200 miles of test driving before competition, which means manufacturing earlier</li>
   <li>A real design process: simulations backed by hand calculations, internal and external design reviews, documentation</li>
-  <li>Reduce weight and space claim across the whole powertrain</li>
+  <li>Reduce weight and improve space-claim efficiency across the whole powertrain</li>
+  <li>Increase serviceability, so components can be reached and swapped quickly at the track</li>
+  <li>Deliver all of this within a reduced budget</li>
 </ul>
 
 <h2>My role</h2>
@@ -52,7 +51,7 @@
 
 <h2>Key decisions</h2>
 <h3>1. Consolidate the electrical architecture</h3>
-<p>The electrical team works on a 1-year design cycle and the mechanical team on a 2-year cycle, so the enclosures need to absorb electrical changes. I consolidated functions into fewer housings. For example, power distribution now lives inside the battery box, and lighting controls were merged into the top and bottom shells. That <strong>halved the number of separate enclosure projects</strong>, which cut system complexity and design time.</p>
+<p>The electrical team works on a 1-year design cycle and the mechanical team on a 2-year cycle, so the enclosures need to absorb electrical changes. I consolidated functions into fewer housings. For example, power distribution now lives inside the battery box, and lighting controls were merged into the top and bottom shells. That <strong>halved the number of separate enclosure projects</strong>, which cut system complexity and design time. We also made a single <strong>universal telemetry enclosure</strong> design used for all of the car's telemetry hardware, instead of a custom enclosure for each board.</p>
 
 <h3>2. Move from liquid to forced-air battery cooling</h3>
 <p>The thermals team's load case showed the pack produces about <strong>26 W at a steady 20 A</strong> (Q = I²R, using worst-case cell resistance). With no cooling at all, that heat would only raise the cells about 11 K over a full 2.25 h discharge. A liquid loop has almost nothing to remove. Race rules also require the battery box to stay at negative pressure, so a fan is needed regardless. That made forced air the logical choice.</p>

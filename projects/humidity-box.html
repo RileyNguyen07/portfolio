@@ -23,25 +23,58 @@
   <div class="page-head">
     <a class="back" href="../index.html#projects">&larr; All projects</a>
     <h1>Humidity Control Box</h1>
-    <p class="meta">Personal project &middot; design, build and firmware</p>
+    <p class="meta">Personal project &middot; design, build and firmware &middot; built for humidity testing in the Page Lab</p>
   </div>
-  <div class="hero-img"><img src="../assets/img/humidity-box.jpg" alt="Humidity Control Box"><p class="caption">Assembled humidity control box with display.</p></div>
-  <div class="glance"><div><span>Role</span><strong>Sole designer</strong></div><div><span>Controller</span><strong>ESP32</strong></div><div><span>Power</span><strong>12 V in, 3.3 V rail</strong></div><div><span>Control</span><strong>Closed loop</strong></div></div>
+  <div class="hero-img"><img src="../assets/img/humidity-box.jpg" alt="Humidity Control Box"><p class="caption">Humidity control box with set-point dial and display.</p></div>
+  <div class="glance"><div><span>Role</span><strong>Owner: design, build, firmware</strong></div><div><span>Controller</span><strong>Adafruit Metro ESP32-S2</strong></div><div><span>Power</span><strong>12 V in, 3.3 V rail</strong></div><div><span>Control</span><strong>Hysteresis, &plusmn;2% RH</strong></div></div>
   <div class="content">
 
 <h2>Problem</h2>
-<p>Holding a small space at a set humidity takes both adding and removing moisture, automatically, with a record of what happened.</p>
+<p>Our hybrid resin gets much of its stretch from hydrogen bonds between polymer chains. Water molecules compete for those same bonding sites, so the stiffness of a print depends on the humidity it was stored in. To study that, the lab needed an <strong>affordable, easy-to-use system</strong> to hold samples at a set humidity and record the conditions.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li>Sealed chamber that can both add and remove moisture</li>
+  <li>Air circulation so the whole chamber sits at one humidity</li>
+  <li>Set and monitor the target humidity without a computer</li>
+  <li>Log humidity cycles for every test</li>
+</ul>
 
 <h2>Design</h2>
-<div class="figs c1"><figure class="wide"><a href="../assets/img/humidity-wiring.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-wiring.jpg" alt="System wiring diagram" loading="lazy"></a><figcaption>System wiring diagram</figcaption></figure></div>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/humidity-schematic.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-schematic.jpg" alt="System schematic: power, I&amp;sup2;C sensing and interface, relay-switched humidifier and dehumidifier" loading="lazy"></a><figcaption>System schematic: power, I&sup2;C sensing and interface, relay-switched humidifier and dehumidifier</figcaption></figure></div>
 <ul>
-  <li><strong>Control:</strong> an ESP32 reads a temperature/humidity sensor and switches the humidifier and dehumidifier through two relays (closed-loop control), with timed operation</li>
-  <li><strong>Power:</strong> 12 V input, with a buck converter supplying the 3.3 V logic rail</li>
-  <li><strong>Interface:</strong> an I&sup2;C hub connects the display, control knob and sensor; two fans circulate air</li>
-  <li><strong>Enclosure:</strong> sealed electrical control unit kept separate from the moisture</li>
-  <li><strong>DFM:</strong> component choices and layout picked to simplify mechanical assembly</li>
-  <li><strong>Data:</strong> firmware logs readings automatically</li>
+  <li><strong>Controller:</strong> an Adafruit Metro ESP32-S2 runs the control loop and logs humidity cycles to an SD card</li>
+  <li><strong>Sensing and interface:</strong> an I&sup2;C hub connects a BME280 temperature/humidity sensor, an OLED display and a Modulino knob for setting the target</li>
+  <li><strong>Actuation:</strong> two relays, driven from GPIO pins, switch the dehumidifier and humidifier on and off</li>
+  <li><strong>Power:</strong> 12 V input, stepped down to a 3.3 V rail; two fans circulate air through the chamber</li>
 </ul>
+
+<h2>Control loop</h2>
+<div class="figs c1"><figure class=""><a href="../assets/img/humidity-control-loop.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-control-loop.jpg" alt="Hysteresis: the output only switches when humidity leaves the &amp;plusmn;2% band." loading="lazy"></a><figcaption>Hysteresis: the output only switches when humidity leaves the &plusmn;2% band.</figcaption></figure></div>
+<p>On start-up the system waits 10 s to let the supply capacitor charge. It then runs a <strong>hysteresis loop</strong>: humidify up to the target, turn off, and only switch back on once humidity drifts outside a &plusmn;2% band. A simple on/off controller without that band would flip the relays rapidly back and forth around the set point. The band prevents that chatter and saves wear on the relays.</p>
+
+<h2>Build</h2>
+<div class="figs c2"><figure class=""><a href="../assets/img/humidity-open.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-open.jpg" alt="Sealed chamber, lid open" loading="lazy"></a><figcaption>Sealed chamber, lid open</figcaption></figure><figure class=""><a href="../assets/img/humidity-build.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-build.jpg" alt="Electronics during assembly" loading="lazy"></a><figcaption>Electronics during assembly</figcaption></figure></div>
+<ol>
+  <li>Drill out the mounting holes</li>
+  <li>Solder the power rails onto the protoboard</li>
+  <li>Crimp the dehumidifier leads and connect them to the relay screw terminals</li>
+  <li>Connect the I&sup2;C peripherals</li>
+  <li>Insulate exposed contacts</li>
+  <li>Upload the control code to the ESP32</li>
+  <li>Fasten everything to the enclosure</li>
+</ol>
+
+<h2>Testing and debugging</h2>
+<div class="figs c1"><figure class=""><a href="../assets/img/humidity-debug.jpg" target="_blank" rel="noopener"><img src="../assets/img/humidity-debug.jpg" alt="Top: the poor solder joint. Bottom: 470 &amp;micro;F capacitor across the power rails." loading="lazy"></a><figcaption>Top: the poor solder joint. Bottom: 470 &micro;F capacitor across the power rails.</figcaption></figure></div>
+<p>During use the circuit occasionally tripped and reset. I tracked it down to two causes:</p>
+<ul>
+  <li><strong>A poor solder joint.</strong> I measured a voltage drop across it, resoldered the connection, and the drop disappeared.</li>
+  <li><strong>Inrush current.</strong> When the dehumidifiers switched on, their high starting current pulled the supply voltage down far enough to reset the step-down converter. Adding a <strong>470 &micro;F capacitor</strong> across power and ground supplies that burst of current and keeps the voltage stable.</li>
+</ul>
+
+<h2>Result</h2>
+<p>The box let us condition prints at 30, 50, 70 and 95% RH and measure how humidity changes their stiffness, strength, hysteresis and elastic recovery. See the <a href="resin-research.html">resin research page</a> for those results.</p>
 
   </div>
   <div class="next-prev"><a href="resin-research.html">&larr; Hybrid Epoxy–Acrylate Resins for Dual-Wavelength 3D Printing</a><span></span></div>
