@@ -29,8 +29,17 @@
   <div class="glance"><div><span>Role</span><strong>Designer</strong></div><div><span>Pack</span><strong>32S9P, 5.18 kWh, 115.2 V</strong></div><div><span>Tools</span><strong>SolidWorks, ANSYS, Voltt</strong></div><div><span>Result</span><strong>35.2 &rarr; 30 kg</strong></div></div>
   <div class="content">
 
-<h2>Problem</h2>
-<p>Last season's battery had three main problems. The water-cooling cold plate was heavy and bowed during CNC machining, which threw off downstream alignment. Internal wiring was an afterthought and ended up as a tangled web. Sealing was also poor: the lid was held on by tabs instead of a compressed gasket, and the vents had no filter mesh, so a lot of dust got inside the pack. The new pack had to be lighter, simpler to manufacture and easier to service, while still fitting the old mounting locations.</p>
+<h2>Previous design</h2>
+<div class="figs c2"><figure class=""><a href="../assets/img/old-battery-module.jpg" target="_blank" rel="noopener"><img src="../assets/img/old-battery-module.jpg" alt="A module from last season&#x27;s pack" loading="lazy"></a><figcaption>A module from last season's pack</figcaption></figure><figure class=""><a href="../assets/img/old-battery-build.jpg" target="_blank" rel="noopener"><img src="../assets/img/old-battery-build.jpg" alt="Assembling last season&#x27;s pack" loading="lazy"></a><figcaption>Assembling last season's pack</figcaption></figure></div>
+<p>Last season's pack (115.2 V nominal, 21700 cells, carbon fiber sandwich-panel case) was built by hand: composite panel inserts turned on the lathe, L-brackets and box tubes on the mill, spot-welded bus bars, epoxied joints and mounts, and a liquid-cooled base plate.</p>
+<div class="figs c1"><figure class="wide"><a href="../assets/img/old-battery-pack.jpg" target="_blank" rel="noopener"><img src="../assets/img/old-battery-pack.jpg" alt="Last season&#x27;s pack during electrical integration" loading="lazy"></a><figcaption>Last season's pack during electrical integration</figcaption></figure></div>
+<p>Running it for a season taught us three things:</p>
+<ul>
+  <li><strong>Liquid cooling was inefficient and over-specified.</strong> The cold plate was heavy, and it bowed during CNC machining.</li>
+  <li><strong>Lots of dust got in.</strong> The lid was held on by tabs instead of a compressed gasket, and the vents had no filter mesh.</li>
+  <li><strong>Tolerances didn't line up.</strong> The warped plate threw off downstream alignment, and internal wiring was an afterthought that ended up as a tangled web.</li>
+</ul>
+<p>The new pack had to be lighter, simpler to manufacture, better sealed and easier to service, while still fitting the old mounting locations.</p>
 
 <h2>Requirements</h2>
 <ul>
@@ -41,6 +50,7 @@
 </ul>
 
 <h2>Cell selection</h2>
+<p>I judged cells on energy density, weight, DC internal resistance (DCIR, which drives heat generation and ohmic losses), and which capacities and series/parallel configurations they allow. Cells whose heat conducts out to their ends are also easier to cool, because the ends are where the airflow and bus bars are.</p>
 <p>I compared five 21700 cells using Voltt, which runs simulations on About:Energy's empirically tested cell models. Each was simulated at 25 A continuous discharge, starting at 30 °C, with natural convection. Lower DC internal resistance (DCIR) means less heat and less wasted energy.</p>
 <div class="table-wrap"><table>
   <tr><th>Cell</th><th>Config</th><th>Cost ($)</th><th>DCIR (m&Omega;)</th><th>Temp rise (°C)</th><th>Tested capacity (kWh)</th></tr>
@@ -65,11 +75,13 @@
 <h2>Case and mounting</h2>
 <div class="figs c2"><figure class=""><a href="../assets/img/battery-internals.jpg" target="_blank" rel="noopener"><img src="../assets/img/battery-internals.jpg" alt="Case panels hidden: four segments, BPS components and adjustable frame mounts." loading="lazy"></a><figcaption>Case panels hidden: four segments, BPS components and adjustable frame mounts.</figcaption></figure><figure class=""><a href="../assets/img/battery-mount.jpg" target="_blank" rel="noopener"><img src="../assets/img/battery-mount.jpg" alt="Adjustable mount: welded 4130 reinforcement and frame bracket." loading="lazy"></a><figcaption>Adjustable mount: welded 4130 reinforcement and frame bracket.</figcaption></figure></div>
 <ul>
-  <li><strong>Panels:</strong> &frac14;" aluminum honeycomb core with four-ply carbon fiber face sheets. One fiberglass ply on the inside faces provides electrical isolation.</li>
-  <li><strong>Reinforcement:</strong> welded &frac18;" 4130 steel plates at the mounts carry load into the side panels. L-brackets stiffen the corner joints against racking.</li>
+  <li><strong>Panels:</strong> fiberglass/carbon fiber/aluminum honeycomb sandwich, chosen for low weight with high strength and stiffness. A &frac14;" aluminum honeycomb core carries four-ply carbon fiber face sheets, and one fiberglass ply on the inside faces provides electrical isolation.</li>
+  <li><strong>Mount interfaces:</strong> welded &frac18;" 4130 steel reinforcements transfer the bending moment from the mounts into the lateral panels. L-brackets strengthen the corner joints against racking.</li>
+  <li><strong>Segment mounting:</strong> aluminum threaded inserts bonded into the panels hold the cell segments.</li>
   <li><strong>Adjustable mounting:</strong> a slot in the reinforcement allows x-direction adjustment and slotted tabs allow y-direction adjustment, so the case is aligned once after manufacturing.</li>
-  <li><strong>Sealing (IP64):</strong> a silicone foam lid seal compressed by multiple latches, hydrophobic foam filters on the vents, drip holes for condensation, and water-resistant panel-mount connectors.</li>
-  <li><strong>Serviceability:</strong> separate cell and BPS compartments.</li>
+  <li><strong>Cooling:</strong> forced convection through two air channels, which is far more power- and weight-efficient than last season's liquid loop. See the <a href="powertrain-lead.html">Powertrain Lead page</a> for why we switched.</li>
+  <li><strong>Sealing (IP64):</strong> silicone foam and caulk seal the case, with the lid foam compressed by multiple latches. Mesh filters on both the intake and the exhaust keep dust out. Drip holes drain condensation, and panel-mount connectors are water-resistant.</li>
+  <li><strong>Serviceability:</strong> separate cell and BPS compartments, plus handles for inserting and handling the pack.</li>
 </ul>
 
 <h2>Validation</h2>
@@ -85,7 +97,15 @@
 <p class="caption">Total deformation is the overall displacement of the carriage. The operability check uses the relative deflection between the two panels.</p>
 <div class="figs c2"><figure class=""><a href="../assets/img/fea-carriage-bump.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-bump.jpg" alt="5G vertical bump: max 0.18 mm" loading="lazy"></a><figcaption>5G vertical bump: max 0.18 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-carriage-braking.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-braking.jpg" alt="5G forwards/backwards: max 0.15 mm" loading="lazy"></a><figcaption>5G forwards/backwards: max 0.15 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-carriage-lateral.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-lateral.jpg" alt="3G lateral: max 1.99 mm" loading="lazy"></a><figcaption>3G lateral: max 1.99 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-carriage-lateral5g.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-carriage-lateral5g.jpg" alt="5G lateral: max 3.29 mm" loading="lazy"></a><figcaption>5G lateral: max 3.29 mm</figcaption></figure></div>
 <p><strong>Hand calculations:</strong> standoff bending, panel bearing, fastener engagement length, thread shear (bolt pull-out), bolt preload and bolt shear, plus adhesive shear and tension for the bonded case inserts.</p>
-<div class="figs c1"><figure class="wide"><a href="../assets/img/fea-case-bump.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-case-bump.jpg" alt="Battery case, 5G vertical bump: max total deformation 0.41 mm." loading="lazy"></a><figcaption>Battery case, 5G vertical bump: max total deformation 0.41 mm.</figcaption></figure></div>
+<h3>Battery case, 5G vertical bump</h3>
+<p>The case is a composite sandwich structure, so it fails differently from the metal and plastic carriage. I checked two criteria (case design optimization is ongoing):</p>
+<div class="figs c2"><figure class=""><a href="../assets/img/fea-case-bump.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-case-bump.jpg" alt="Total deformation: max 0.41 mm" loading="lazy"></a><figcaption>Total deformation: max 0.41 mm</figcaption></figure><figure class=""><a href="../assets/img/fea-case-irf.jpg" target="_blank" rel="noopener"><img src="../assets/img/fea-case-irf.jpg" alt="Composite failure: max inverse reserve factor 0.15" loading="lazy"></a><figcaption>Composite failure: max inverse reserve factor 0.15</figcaption></figure></div>
+<div class="table-wrap"><table>
+  <tr><th>Criterion</th><th>Result</th><th>FOS</th><th>Failure modes it guards against</th></tr>
+  <tr><td>Deflection, limit &asymp; 1 mm (conservative)</td><td>0.41 mm max</td><td>2.4</td><td>Face-sheet delamination, mounted components shifting</td></tr>
+  <tr><td>Composite failure, inverse reserve factor (IRF)</td><td>0.15 max</td><td>6.67</td><td>Core shear at the tabbed joints, core crushing at the mount interfaces</td></tr>
+</table></div>
+<p class="caption">IRF compares the stress in each composite ply to what that ply can take: 1.0 means failure, so FOS = 1 / IRF.</p>
 
 <h2>Manufacturing plan</h2>
 <ul>

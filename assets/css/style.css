@@ -164,3 +164,6 @@ tr.pick td { background: #eef6ee; font-weight: 500; }
   .brand { font-size: 15px; white-space: nowrap; }
   .nav { gap: 12px; font-size: 13px; }
 }
+
+.about-photo { max-width: 200px; margin: 6px 0 16px; }
+.about-photo img { border-radius: 8px; }
